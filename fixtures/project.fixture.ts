@@ -7,14 +7,14 @@ import { SalesQuotationComponent, SalesBlanketOrderComponent, SalesDirectOrderCo
  */
 export const test = baseTest.extend({
   login: async ({ page }, use) => {
-    const project = process.env.PROJECT ?? 'projectA';
+    const project = process.env.PROJECT ?? 'teazie';
     const projectFixture = getProjectFixture(project);
     const login = projectFixture.createLogin(page);
     await use(login);
   },
 
   salesQuotation: async ({ page }, use) => {
-    const project = process.env.PROJECT ?? 'projectA';
+    const project = process.env.PROJECT ?? 'teazie';
     const projectFixture = getProjectFixture(project);
     const quotation =
       projectFixture.createSalesQuotation?.(page) ?? new SalesQuotationComponent(page);
@@ -22,7 +22,7 @@ export const test = baseTest.extend({
   },
 
   salesBlanketOrder: async ({ page }, use) => {
-    const project = process.env.PROJECT ?? 'projectA';
+    const project = process.env.PROJECT ?? 'teazie';
     const projectFixture = getProjectFixture(project);
     const blanketOrder =
       projectFixture.createSalesBlanketOrder?.(page) ?? new SalesBlanketOrderComponent(page);
@@ -30,7 +30,7 @@ export const test = baseTest.extend({
   },
 
   salesDirectOrder: async ({ page }, use) => {
-    const project = process.env.PROJECT ?? 'projectA';
+    const project = process.env.PROJECT ?? 'teazie';
     const projectFixture = getProjectFixture(project);
     const directOrder =
       projectFixture.createSalesDirectOrder?.(page) ?? new SalesDirectOrderComponent(page);

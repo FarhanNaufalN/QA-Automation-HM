@@ -36,16 +36,41 @@ export function getLoginPath(database?: string): string {
   return process.env.LOGIN_PATH ?? '/web/login';
 }
 
-const DEFAULT_PROJECT = 'projectA';
+const DEFAULT_PROJECT = 'teazie';
+const CONFIGS_DIR = path.resolve(__dirname, '..', 'configs');
+
+function listAvailableProjects(): string[] {
+  if (!fs.existsSync(CONFIGS_DIR)) {
+    return [];
+  }
+
+  return fs
+    .readdirSync(CONFIGS_DIR)
+    .filter((name) => name.endsWith('.env') && !name.endsWith('.env.example'))
+    .map((name) => name.replace(/\.env$/, ''))
+    .sort();
+}
 
 export function loadProjectEnv(): void {
-  const project = process.env.PROJECT ?? DEFAULT_PROJECT;
-  const envPath = path.resolve(__dirname, '..', 'configs', `${project}.env`);
+  const requested = process.env.PROJECT ?? DEFAULT_PROJECT;
+  let project = requested;
+  let envPath = path.join(CONFIGS_DIR, `${project}.env`);
 
   if (!fs.existsSync(envPath)) {
-    throw new Error(
-      `Config not found: ${envPath}. Create configs/${project}.env or set PROJECT env.`
-    );
+    const available = listAvailableProjects();
+    if (!process.env.PROJECT && available.includes(DEFAULT_PROJECT)) {
+      project = DEFAULT_PROJECT;
+      envPath = path.join(CONFIGS_DIR, `${project}.env`);
+    } else if (!process.env.PROJECT && available.length === 1) {
+      project = available[0];
+      envPath = path.join(CONFIGS_DIR, `${project}.env`);
+    } else {
+      const hint =
+        available.length > 0
+          ? `Available: ${available.join(', ')}. Set PROJECT=<name> or create configs/${requested}.env.`
+          : `Create configs/${requested}.env or set PROJECT to an existing config.`;
+      throw new Error(`Config not found: ${envPath}. ${hint}`);
+    }
   }
 
   dotenv.config({ path: envPath, override: true });

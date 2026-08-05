@@ -5,7 +5,7 @@ import type { Page } from '@playwright/test';
 const AUTH_DIR = path.resolve(__dirname, '..', 'playwright', '.auth');
 
 export function getAuthStoragePath(project?: string): string {
-  const name = project ?? process.env.PROJECT ?? 'projectA';
+  const name = project ?? process.env.PROJECT ?? 'teazie';
   return path.join(AUTH_DIR, `${name}.json`);
 }
 
